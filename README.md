@@ -110,3 +110,24 @@ next to `build.gradle.kts`:
 ```properties
 platformLocalPath=/Applications/PyCharm.app
 ```
+
+## Contributing
+
+To reproduce a problem before changing the plugin, use the sandbox from
+[Build](#build) with a small local project you trust. The sandbox skips the
+project trust prompt. For example, from the repository root on macOS or Linux:
+
+```sh
+demo=$(mktemp -d) || exit 1
+printf '%s\n' 'count: int = "three"' > "$demo/example.py"
+./gradlew runIde "-PrunIdeArgs=$demo,$demo/example.py"
+```
+
+In the sandbox, select a local Python interpreter and check that
+[Firefly can find Pyrefly](#how-pyrefly-is-found). With the Pyrefly inspection
+enabled, look for a type error on the assignment. Change `"three"` to `3` and
+check that the diagnostic clears. Use the inspection name to distinguish
+Pyrefly's result from PyCharm's own checks.
+
+For a bug fix, include the smallest reproducer, the PyCharm, LSP4IJ and Pyrefly
+versions, and what you observed before and after the change.
